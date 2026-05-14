@@ -1,0 +1,6 @@
+rootProject.name = 'care-link'
+
+include ':module-core'
+include ':module-api'
+include ':module-socket'
+include ':module-batch'

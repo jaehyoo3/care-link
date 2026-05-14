@@ -1,0 +1,36 @@
+plugins {
+	id 'org.springframework.boot' version '3.4.5' apply false
+	id 'io.spring.dependency-management' version '1.1.6' apply false
+	id 'java'
+}
+
+allprojects {
+	group = 'io.carelink'
+	version = '0.0.1-SNAPSHOT'
+
+	repositories {
+		mavenCentral()
+	}
+}
+
+// 하위 모듈 설정
+subprojects {
+	// 1. 반드시 plugins 적용을 명시적으로 먼저 합니다.
+	apply plugin: 'java'
+	apply plugin: 'java-library'
+	apply plugin: 'org.springframework.boot'
+	apply plugin: 'io.spring.dependency-management'
+
+	// 2. 자바 플러그인이 확실히 로드된 후 설정을 먹입니다.
+	// java 블록을 명시적으로 사용하면 더 안전합니다.
+	java {
+		sourceCompatibility = JavaVersion.VERSION_17
+		targetCompatibility = JavaVersion.VERSION_17
+	}
+
+	dependencies {
+		compileOnly 'org.projectlombok:lombok'
+		annotationProcessor 'org.projectlombok:lombok'
+		testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	}
+}
