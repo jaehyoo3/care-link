@@ -1,0 +1,47 @@
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: care-link-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: carelink
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - care-link-network
+
+  # Redis Cache
+  redis:
+    image: redis:latest
+    container_name: care-link-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - care-link-network
+
+  # Jenkins CI/CD
+  jenkins:
+    image: jenkins/jenkins:lts
+    container_name: care-link-jenkins
+    user: root
+    ports:
+      - "8081:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - care-link-network
+
+networks:
+  care-link-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  jenkins_home:
